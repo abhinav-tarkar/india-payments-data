@@ -1,0 +1,53 @@
+# India Payments Data
+
+Clean, source-linked CSVs of India's credit card and UPI statistics, ready for analysis in Excel, Python, R or SQL. Every row links to where its numbers came from, and a validator checks the data on every change.
+
+[Portfolio](https://abhinavspambox.github.io/) · Used in: [Card Pulse](https://github.com/abhinavspambox/card-pulse) · [UPI × Credit](https://github.com/abhinavspambox/upi-credit) · [Complaint Radar](https://github.com/abhinavspambox/complaint-radar) · [SQL Workbench](https://github.com/abhinavspambox/sql-workbench)
+
+## Datasets
+
+| File | Period | Columns |
+| --- | --- | --- |
+| [`data/card_monthly.csv`](data/card_monthly.csv) | Jan–Sep 2026, monthly | `month`, `cards_outstanding_mn`, `spend_inr_lakh_cr`, `source`, `source_url` |
+| [`data/upi_monthly.csv`](data/upi_monthly.csv) | Jan–Oct 2026, monthly | `month`, `upi_volume_bn`, `upi_value_inr_lakh_cr`, `source`, `source_url` |
+| [`data/card_issuers_apr2026.csv`](data/card_issuers_apr2026.csv) | April 2026 | `issuer`, `spend_inr_cr`, `cards_outstanding_mn`, `spend_yoy_pct`, `source`, `source_url` |
+| [`data/ombudsman_complaints_fy25.csv`](data/ombudsman_complaints_fy25.csv) | FY 2024-25 | `category`, `share_pct_fy25`, `source`, `source_url` |
+
+**Units.** `_mn` = millions, `_bn` = billions, `lakh_cr` = ₹ lakh crore (₹10¹²), `_cr` = ₹ crore (₹10⁷). Months are `YYYY-MM`.
+
+## Load it
+
+```python
+import pandas as pd
+cards = pd.read_csv("https://raw.githubusercontent.com/abhinavspambox/india-payments-data/main/data/card_monthly.csv")
+cards["spend_per_card_inr"] = cards.spend_inr_lakh_cr * 1e12 / (cards.cards_outstanding_mn * 1e6)
+```
+
+## Sources and accuracy
+
+The figures were compiled from press reports of official RBI and NPCI releases, and each row links to the report used. Press reports round numbers and occasionally differ; for anything important, check the official releases:
+
+- RBI Bank-wise ATM/POS/Card Statistics: <https://rbi.org.in/Scripts/ATMView.aspx>
+- NPCI monthly metrics: <https://www.npci.org.in/statistics/monthly-metrics>
+- RBI Annual Report of the Ombudsman Scheme 2024-25: <https://rbi.org.in/Scripts/PublicationsView.aspx?id=23441>
+
+## Add a month
+
+```bash
+python scripts/add_month.py upi 2026-11 <volume_bn> <value_lakh_cr> "NPCI" <source_url>
+python scripts/validate.py
+```
+
+The validator checks columns, month format and order, duplicates, value ranges, https source links, and that complaint shares add to 100. It runs automatically on every push.
+
+## Contributing
+
+Corrections are welcome. Open an issue or pull request with the corrected value and a link to the official release. Rows sourced directly from RBI or NPCI files are especially welcome.
+
+## Licence
+
+Code (`scripts/`) is MIT-licensed. The compiled data is free to reuse with attribution: *"India Payments Data, Abhinav Kumar Tarkar, compiled from RBI and NPCI releases."*
+
+---
+
+Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinavspambox.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
