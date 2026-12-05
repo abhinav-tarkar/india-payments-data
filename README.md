@@ -1,5 +1,7 @@
 # India Payments Data
 
+[![Validate](https://github.com/abhinavspambox/india-payments-data/actions/workflows/validate.yml/badge.svg)](https://github.com/abhinavspambox/india-payments-data/actions/workflows/validate.yml) ![Format: CSV](https://img.shields.io/badge/format-CSV-orange?style=flat-square) [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
+
 Clean, source-linked CSVs of India's credit card and UPI statistics, ready for analysis in Excel, Python, R or SQL. Every row links to where its numbers came from, and a validator checks the data on every change.
 
 [Portfolio](https://abhinavspambox.github.io/) · Used in: [Card Pulse](https://github.com/abhinavspambox/card-pulse) · [UPI × Credit](https://github.com/abhinavspambox/upi-credit) · [Complaint Radar](https://github.com/abhinavspambox/complaint-radar) · [SQL Workbench](https://github.com/abhinavspambox/sql-workbench)
@@ -17,6 +19,12 @@ Clean, source-linked CSVs of India's credit card and UPI statistics, ready for a
 
 ## Load it
 
+**No code:** click a file in the table above, then **Download raw file** (or press **Raw** and save the page). The files open in Excel and Google Sheets.
+
+**Excel:** *Data → From Text/CSV*, then paste a raw file's link, for example `https://raw.githubusercontent.com/abhinavspambox/india-payments-data/main/data/upi_monthly.csv`.
+
+**Python (pandas):**
+
 ```python
 import pandas as pd
 cards = pd.read_csv("https://raw.githubusercontent.com/abhinavspambox/india-payments-data/main/data/card_monthly.csv")
@@ -32,6 +40,8 @@ The figures were compiled from press reports of official RBI and NPCI releases, 
 - RBI Annual Report of the Ombudsman Scheme 2024-25: <https://rbi.org.in/Scripts/PublicationsView.aspx?id=23441>
 
 ## Add a month
+
+The scripts need only [Python 3](https://www.python.org/downloads/) (standard library).
 
 ```bash
 python scripts/add_month.py upi 2026-11 <volume_bn> <value_lakh_cr> "NPCI" <source_url>
