@@ -1,10 +1,10 @@
 # India Payments Data
 
-[![Validate](https://github.com/abhinavspambox/india-payments-data/actions/workflows/validate.yml/badge.svg)](https://github.com/abhinavspambox/india-payments-data/actions/workflows/validate.yml) ![Format: CSV](https://img.shields.io/badge/format-CSV-orange?style=flat-square) [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
+[![Validate](https://github.com/abhinav-tarkar/india-payments-data/actions/workflows/validate.yml/badge.svg)](https://github.com/abhinav-tarkar/india-payments-data/actions/workflows/validate.yml) ![Format: CSV](https://img.shields.io/badge/format-CSV-orange?style=flat-square) [![License: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 
 Clean, source-linked CSVs of India's credit card and UPI statistics, ready for analysis in Excel, Python, R or SQL. Every row links to where its numbers came from, and a validator checks the data on every change.
 
-[Portfolio](https://abhinavspambox.github.io/) · Used in: [Card Pulse](https://github.com/abhinavspambox/card-pulse) · [UPI × Credit](https://github.com/abhinavspambox/upi-credit) · [Complaint Radar](https://github.com/abhinavspambox/complaint-radar) · [SQL Workbench](https://github.com/abhinavspambox/sql-workbench)
+[Portfolio](https://abhinav-tarkar.github.io/) · Used in: [Card Pulse](https://github.com/abhinav-tarkar/card-pulse) · [UPI × Credit](https://github.com/abhinav-tarkar/upi-credit) · [Complaint Radar](https://github.com/abhinav-tarkar/complaint-radar) · [SQL Workbench](https://github.com/abhinav-tarkar/sql-workbench)
 
 ## Datasets
 
@@ -21,13 +21,13 @@ Clean, source-linked CSVs of India's credit card and UPI statistics, ready for a
 
 **No code:** click a file in the table above, then **Download raw file** (or press **Raw** and save the page). The files open in Excel and Google Sheets.
 
-**Excel:** *Data → From Text/CSV*, then paste a raw file's link, for example `https://raw.githubusercontent.com/abhinavspambox/india-payments-data/main/data/upi_monthly.csv`.
+**Excel:** *Data → From Text/CSV*, then paste a raw file's link, for example `https://raw.githubusercontent.com/abhinav-tarkar/india-payments-data/main/data/upi_monthly.csv`.
 
 **Python (pandas):**
 
 ```python
 import pandas as pd
-cards = pd.read_csv("https://raw.githubusercontent.com/abhinavspambox/india-payments-data/main/data/card_monthly.csv")
+cards = pd.read_csv("https://raw.githubusercontent.com/abhinav-tarkar/india-payments-data/main/data/card_monthly.csv")
 cards["spend_per_card_inr"] = cards.spend_inr_lakh_cr * 1e12 / (cards.cards_outstanding_mn * 1e6)
 ```
 
@@ -60,4 +60,4 @@ Code (`scripts/`) is MIT-licensed. The compiled data is free to reuse with attri
 
 ---
 
-Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinavspambox.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
+Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinav-tarkar.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
