@@ -10,7 +10,7 @@ Clean, source-linked CSVs of India's credit card and UPI statistics, ready for a
 
 | File | Period | Columns |
 | --- | --- | --- |
-| [`data/card_monthly.csv`](data/card_monthly.csv) | Jan–Sep 2026, monthly | `month`, `cards_outstanding_mn`, `spend_inr_lakh_cr`, `source`, `source_url` |
+| [`data/card_monthly.csv`](data/card_monthly.csv) | Jan–Oct 2026, monthly | `month`, `cards_outstanding_mn`, `spend_inr_lakh_cr`, `source`, `source_url` |
 | [`data/upi_monthly.csv`](data/upi_monthly.csv) | Jan–Nov 2026, monthly | `month`, `upi_volume_bn`, `upi_value_inr_lakh_cr`, `source`, `source_url` |
 | [`data/card_issuers_apr2026.csv`](data/card_issuers_apr2026.csv) | April 2026 | `issuer`, `spend_inr_cr`, `cards_outstanding_mn`, `spend_yoy_pct`, `source`, `source_url` |
 | [`data/ombudsman_complaints_fy25.csv`](data/ombudsman_complaints_fy25.csv) | FY 2024-25 | `category`, `share_pct_fy25`, `source`, `source_url` |
