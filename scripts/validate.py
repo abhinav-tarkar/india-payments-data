@@ -1,22 +1,16 @@
 """Checks every dataset in data/ before it is published.
 Run: python scripts/validate.py      (Python 3 standard library only; exits 1 on any problem)"""
-import csv, pathlib, re, sys
+import csv, json, pathlib, re, sys
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 
-# file -> {column: (min, max)} for numeric columns, plus the key column
-RULES = {
-    "card_issuers_monthly.csv": {"key": ["month", "issuer"], "num": {"spend_inr_cr": (100, 500000), "cards_outstanding_mn": (0.1, 100)}},
-    "card_monthly.csv": {"key": "month", "num": {"cards_outstanding_mn": (50, 400), "spend_inr_lakh_cr": (0.5, 10)}},
-    "upi_monthly.csv": {"key": "month", "num": {"upi_volume_bn": (1, 100), "upi_value_inr_lakh_cr": (1, 100)}},
-    "card_issuers_apr2026.csv": {"key": "issuer", "num": {"spend_inr_cr": (100, 500000), "cards_outstanding_mn": (0.1, 100), "spend_yoy_pct": (-100, 500)}},
-    "ombudsman_complaints_fy25.csv": {"key": "category", "num": {"share_pct_fy25": (0, 100)}},
-}
+# Which columns identify a row, and the range each number must be in. The web page checks rows with the same file.
+RULES = json.loads((DATA.parent / "rules.json").read_text(encoding="utf-8"))
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
 def check(name, rule):
     errors, path = [], DATA / name
-    key = rule["key"] if isinstance(rule["key"], list) else [rule["key"]]
+    key = rule["key"]
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     if not rows:
         return [f"{name}: no rows"]

@@ -6,6 +6,9 @@ Clean, source-linked CSVs of India's credit card and UPI statistics, ready for a
 
 [Portfolio](https://abhinav-tarkar.github.io/) · Used in: [Card Pulse](https://github.com/abhinav-tarkar/card-pulse) · [UPI × Credit](https://github.com/abhinav-tarkar/upi-credit) · [Complaint Radar](https://github.com/abhinav-tarkar/complaint-radar) · [SQL Workbench](https://github.com/abhinav-tarkar/sql-workbench)
 
+
+**[Browse the data](https://abhinav-tarkar.github.io/data/):** search every row, see who reported it, and run the rules in your browser. The page reads this repository live. Its source is `page/`; the website holds an identical copy, so change it here first. The rules are in [`rules.json`](rules.json), used by both the page and `scripts/validate.py`.
+
 ## Datasets
 
 | File | Period | Columns |
