@@ -1,13 +1,54 @@
 name: Validate data
+
+# Free: public repository, standard Linux runners, hard time limits.
 on:
   push:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE"]
   pull_request:
+    paths-ignore: ["**.md", "LICENSE"]
+  schedule:
+    - cron: "11 2 * * 2" # Tuesdays, 7:41 am in India, a day after the other projects have updated themselves
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
       - run: python scripts/validate.py
+      - name: The sync script writes copies that pass its own check
+        run: |
+          for p in card-pulse complaint-radar upi-credit sql-workbench; do
+            mkdir -p "$RUNNER_TEMP/$p"
+            python scripts/sync.py "$p" "$RUNNER_TEMP/$p" > /dev/null
+            python scripts/sync.py "$p" "$RUNNER_TEMP/$p" --check
+          done
+
+  # Each project updates itself every Monday. This run fails, and GitHub emails the owner, if one did not.
+  copies:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - name: Copies in the four projects match this repository
+        run: |
+          mkdir "$RUNNER_TEMP/repos"
+          for p in card-pulse complaint-radar upi-credit sql-workbench; do git clone -q --depth 1 "https://github.com/$GITHUB_REPOSITORY_OWNER/$p" "$RUNNER_TEMP/repos/$p"; done
+          python scripts/sync.py --all "$RUNNER_TEMP/repos" --check | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

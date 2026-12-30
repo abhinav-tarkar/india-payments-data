@@ -1,0 +1,20 @@
+{
+  "card-pulse": [
+    { "source": "card_monthly.csv", "target": "data.csv", "as_of": "month_end" },
+    { "source": "card_issuers_monthly.csv", "target": "issuers.csv", "as_of": "month_end" },
+    { "source": "card_issuers_apr2026.csv", "target": "issuers_apr2026.csv", "as_of": "2026-04-30" }
+  ],
+  "complaint-radar": [
+    { "source": "ombudsman_complaints_fy25.csv", "target": "data.csv", "as_of": "2025-03-31" }
+  ],
+  "upi-credit": [
+    { "source": "upi_monthly.csv", "target": "data.csv" },
+    { "source": "card_monthly.csv", "target": "card_monthly.csv" }
+  ],
+  "sql-workbench": [
+    { "source": "card_monthly.csv", "target": "data/card_monthly.csv" },
+    { "source": "upi_monthly.csv", "target": "data/upi_monthly.csv" },
+    { "source": "card_issuers_apr2026.csv", "target": "data/issuers_apr2026.csv" },
+    { "source": "ombudsman_complaints_fy25.csv", "target": "data/ombudsman_fy25.csv" }
+  ]
+}

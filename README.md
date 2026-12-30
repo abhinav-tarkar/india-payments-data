@@ -13,6 +13,7 @@ Clean, source-linked CSVs of India's credit card and UPI statistics, ready for a
 | [`data/card_monthly.csv`](data/card_monthly.csv) | Jan–Oct 2026, monthly | `month`, `cards_outstanding_mn`, `spend_inr_lakh_cr`, `source`, `source_url` |
 | [`data/upi_monthly.csv`](data/upi_monthly.csv) | Jan–Nov 2026, monthly | `month`, `upi_volume_bn`, `upi_value_inr_lakh_cr`, `source`, `source_url` |
 | [`data/card_issuers_apr2026.csv`](data/card_issuers_apr2026.csv) | April 2026 | `issuer`, `spend_inr_cr`, `cards_outstanding_mn`, `spend_yoy_pct`, `source`, `source_url` |
+| [`data/card_issuers_monthly.csv`](data/card_issuers_monthly.csv) | Jan, Apr and Oct 2026 | `month`, `issuer`, `spend_inr_cr`, `cards_outstanding_mn`, `source`, `source_url` |
 | [`data/ombudsman_complaints_fy25.csv`](data/ombudsman_complaints_fy25.csv) | FY 2024-25 | `category`, `share_pct_fy25`, `source`, `source_url` |
 
 **Units.** `_mn` = millions, `_bn` = billions, `lakh_cr` = ₹ lakh crore (₹10¹²), `_cr` = ₹ crore (₹10⁷). Months are `YYYY-MM`.
@@ -48,7 +49,22 @@ python scripts/add_month.py upi 2026-12 <volume_bn> <value_lakh_cr> "NPCI" <sour
 python scripts/validate.py
 ```
 
-The validator checks columns, month format and order, duplicates, value ranges, https source links, and that complaint shares add to 100. It runs automatically on every push.
+The validator checks columns, month format and order, duplicates, value ranges, https source links, that complaint shares add to 100, and that the two issuer files agree. It runs automatically on every change.
+
+## One source, four copies
+
+Card Pulse, Complaint Radar, UPI × Credit and SQL Workbench each need the files next to their code, so they hold copies. **This repository is the only place to change a number.** [`downstream.json`](downstream.json) lists which file goes where.
+
+- Every Monday each project compares its copies with this repository. If they differ, it opens a pull request with the new rows.
+- Editing a copy by hand fails that project's check.
+- On Tuesdays a check here fails if a project is still behind.
+
+```bash
+python scripts/sync.py upi-credit ../upi-credit            # update a project you have cloned
+python scripts/sync.py upi-credit ../upi-credit --check    # only compare
+```
+
+GitHub pauses scheduled runs in a public repository after 60 days without activity. Any commit, or **Run workflow** in the Actions tab, starts them again.
 
 ## Contributing
 
