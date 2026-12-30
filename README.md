@@ -40,7 +40,7 @@ cards["spend_per_card_inr"] = cards.spend_inr_lakh_cr * 1e12 / (cards.cards_outs
 The figures were compiled from press reports of official RBI and NPCI releases, and each row links to the report used. Press reports round numbers and occasionally differ; for anything important, check the official releases:
 
 - RBI Bank-wise ATM/POS/Card Statistics: <https://rbi.org.in/Scripts/ATMView.aspx>
-- NPCI monthly metrics: <https://www.npci.org.in/statistics/monthly-metrics>
+- NPCI monthly metrics: <https://www.npci.org.in/product/upi/product-statistics>
 - RBI Annual Report of the Ombudsman Scheme 2024-25: <https://rbi.org.in/Scripts/PublicationsView.aspx?id=23441>
 
 ## Add a month
