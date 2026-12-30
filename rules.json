@@ -1,0 +1,7 @@
+{
+  "card_monthly.csv": { "title": "Credit cards by month", "publisher": "RBI", "key": ["month"], "num": { "cards_outstanding_mn": [50, 400], "spend_inr_lakh_cr": [0.5, 10] } },
+  "upi_monthly.csv": { "title": "UPI by month", "publisher": "NPCI", "key": ["month"], "num": { "upi_volume_bn": [1, 100], "upi_value_inr_lakh_cr": [1, 100] } },
+  "card_issuers_monthly.csv": { "title": "Four card issuers", "publisher": "RBI", "key": ["month", "issuer"], "num": { "spend_inr_cr": [100, 500000], "cards_outstanding_mn": [0.1, 100] } },
+  "card_issuers_apr2026.csv": { "title": "Issuer growth, April 2026", "publisher": "RBI", "key": ["issuer"], "num": { "spend_inr_cr": [100, 500000], "cards_outstanding_mn": [0.1, 100], "spend_yoy_pct": [-100, 500] } },
+  "ombudsman_complaints_fy25.csv": { "title": "Ombudsman complaints, FY 2024-25", "publisher": "RBI", "key": ["category"], "num": { "share_pct_fy25": [0, 100] } }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The source of this page is github.com/abhinav-tarkar/india-payments-data, folder page/. The website holds an identical copy. The rows are read live from the repository. -->
+<title>India Payments Data: every number with its source</title>
+<meta name="description" content="Credit card and UPI statistics for India, read live from an open repository. Search every row, see who reported it, and check it against the published rules.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="India Payments Data">
+<meta property="og:description" content="Credit card and UPI statistics for India. Every row links to its source.">
+<meta property="og:url" content="https://abhinav-tarkar.github.io/data/">
+<link rel="canonical" href="https://abhinav-tarkar.github.io/data/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"India Payments Data","description":"Monthly credit card and UPI statistics for India in 2026, card issuers, and RBI Ombudsman complaint shares for FY 2024-25. Compiled from press reports of RBI and NPCI releases. Every row links to its source.","url":"https://abhinav-tarkar.github.io/data/","license":"https://github.com/abhinav-tarkar/india-payments-data#licence","creator":{"@type":"Person","name":"Abhinav Kumar Tarkar"},"spatialCoverage":"India","distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/abhinav-tarkar/india-payments-data/tree/main/data"}}</script>
+<meta name="theme-color" content="#fcfcf9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#23211d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fcfcf9'/%3E%3Cpath d='M0 20h64M0 34h64M0 48h64' stroke='%2391b0d0' stroke-width='4'/%3E%3Cpath d='M18 0v64' stroke='%23b8142e' stroke-width='6'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+@font-face {font-family:'Zilla Slab';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/zilla-slab-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+20, U+A0, U+100-130, U+132-137, U+139-151, U+154-17E, U+18F, U+192, U+1C4-1CC, U+1D3-1D4, U+1E2-1E3, U+1F1-1F3, U+1FC-1FF, U+218-21B, U+232-233, U+237, U+259, U+2C7, U+2DD, U+323, U+1E46-1E47, U+1E62-1E63, U+1E80-1E85, U+1EF2-1EF3, U+2020, U+20A1-20AB, U+20AD-20AE, U+20B1, U+20B4, U+20B9-20BA, U+20BD, U+2113;}
+@font-face {font-family:'Zilla Slab';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/zilla-slab-latin-500-normal.woff2) format("woff2");unicode-range:U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+323, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;}
+@font-face {font-family:'Zilla Slab';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/zilla-slab-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+20, U+A0, U+100-130, U+132-137, U+139-151, U+154-17E, U+18F, U+192, U+1C4-1CC, U+1D3-1D4, U+1E2-1E3, U+1F1-1F3, U+1FC-1FF, U+218-21B, U+232-233, U+237, U+259, U+2C7, U+2DD, U+323, U+1E46-1E47, U+1E62-1E63, U+1E80-1E85, U+1EF2-1EF3, U+2020, U+20A1-20AB, U+20AD-20AE, U+20B1, U+20B4, U+20B9-20BA, U+20BD, U+2113;}
+@font-face {font-family:'Zilla Slab';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/zilla-slab-latin-700-normal.woff2) format("woff2");unicode-range:U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+323, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;}
+@font-face {font-family:'Public Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/public-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1D4, U+1EA-1EB, U+1FA-21B, U+237, U+259, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E0C-1E0D, U+1E24-1E25, U+1E44-1E45, U+1E5A-1E5B, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E92-1E93, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6, U+20A9, U+20AB, U+20B9-20BA, U+2113;}
+@font-face {font-family:'Public Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/public-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;}
+:root{color-scheme:light;--bg:#fcfcf9;--ink:#23211d;--soft:#605c53;--feint:#cddbe9;--red:#b8142e;--blue:#1b4f8a;--ok:#17683f;--okbg:#d8f0e2;--badbg:#fbdcdc;--hi:#fff0a8;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#23211d;--ink:#f3f0e8;--soft:#b9b3a6;--feint:#3d4854;--red:#ff8b98;--blue:#9cc6f5;--ok:#84dcae;--okbg:#1f4a35;--badbg:#5b2529;--hi:#5a4d12;--on:#23211d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#23211d;--ink:#f3f0e8;--soft:#b9b3a6;--feint:#3d4854;--red:#ff8b98;--blue:#9cc6f5;--ok:#84dcae;--okbg:#1f4a35;--badbg:#5b2529;--hi:#5a4d12;--on:#23211d}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Public Sans",system-ui,sans-serif}h1,h2,p{margin:0}
+h1,h2,.tabs b{font-family:"Zilla Slab",Georgia,serif;letter-spacing:-.01em}h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.02;font-weight:700;max-width:16ch;text-wrap:balance}h2{font-size:1.65rem;line-height:1.15;font-weight:700}
+a{color:var(--blue);text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* the red margin of an account book runs down the whole page */
+.book{--m:clamp(20px,7vw,96px);max-width:1220px;margin:0 auto;position:relative;padding:0 max(16px,env(safe-area-inset-right)) 0 calc(var(--m) + 20px);min-height:100vh}.book::before{content:"";position:absolute;inset:0 auto 0 var(--m);width:5px;border:solid var(--red);border-width:0 1.5px;opacity:.75}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15.5px}nav>*{min-height:54px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}.theme{margin-left:auto;padding:0;text-decoration:underline;text-underline-offset:4px}
+header{display:grid;gap:16px;padding:26px 0 30px}header p{max-width:62ch;color:var(--soft);font-size:1.12rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:2px solid var(--ink)}.tabs button{text-align:left;padding:12px 14px 12px 0;display:grid;gap:2px;align-content:start;border-bottom:2px solid var(--ink);line-height:1.25}.tabs b{font-size:1.14rem;font-weight:500}.tabs small{color:var(--soft);font-size:15px}.tabs [aria-pressed=true]{box-shadow:inset 0 5px var(--red)}.tabs [aria-pressed=true] b{font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:16px 0}.bar label{display:flex;align-items:center;gap:10px;flex:1 1 260px}.bar input{flex:1;min-width:0;min-height:46px;border:0;border-bottom:2px solid var(--ink);background:none;padding:0 4px;border-radius:0}.bar .do{min-height:46px;padding:0 18px;background:var(--ink);color:var(--bg);font-weight:600}.bar .do:disabled{opacity:.6}.bar output{color:var(--soft);min-width:9em}.bar output.good{color:var(--ok);font-weight:600}.bar output.bad{color:var(--red);font-weight:600}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:0 18px 0 0;height:44px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--feint)}th{font-weight:600;font-size:15px;color:var(--soft);border-bottom:2px solid var(--ink)}th:first-child,td:first-child,.t{text-align:left}td.t{white-space:normal}
+tr{--w:transparent}td{background-image:linear-gradient(var(--w),var(--w))}tbody tr.ok{animation:ok .9s ease-out}tbody tr.bad td{background:var(--badbg)}@keyframes ok{0%{background:transparent}20%{background:var(--okbg)}100%{background:transparent}}
+.v{display:inline-block;width:1.3em;color:var(--ok);font-weight:700}.bad .v{color:var(--red)}mark{background:var(--hi);color:inherit}
+.src{display:inline-flex;align-items:center;min-height:34px;border:1.5px solid var(--blue);border-radius:3px;overflow:hidden;color:var(--blue);text-decoration:none;font-size:15px;line-height:1.2;position:relative}.src span{padding:4px 10px;transition:transform .22s cubic-bezier(.2,.8,.2,1);display:block}.src .to{position:absolute;inset:0;background:var(--blue);color:var(--on);transform:translateY(102%);display:flex;align-items:center;white-space:nowrap}.src:hover .to,.src:focus-visible .to{transform:none}.src:hover .by,.src:focus-visible .by{transform:translateY(-60%)}
+.why{color:var(--red);font-size:15px}.empty{padding:26px 0;color:var(--soft)}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 48px;padding:46px 0 26px}.use div{display:grid;gap:8px;align-content:start}.use p{max-width:56ch}.use code{font:500 15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;border-left:3px solid var(--feint);padding-left:12px}.use button{justify-self:start;color:var(--blue);text-decoration:underline;text-underline-offset:4px;min-height:40px;padding:0}
+footer{padding:16px 0 48px;color:var(--soft);font-size:15.5px;border-top:1px solid var(--feint)}footer p{max-width:80ch}
+@media(max-width:640px){.book{--m:12px;padding-left:28px}nav{gap:0 13px;font-size:15px}.tabs{grid-template-columns:1fr 1fr}.tabs button{padding-right:10px}th,td{padding-right:14px;height:46px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{nav,.bar,.use button{display:none}.book::before{display:none}.src{border:0}.src .to{display:none}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="book">
+<nav aria-label="Site"><a href="https://abhinav-tarkar.github.io/"><b>Abhinav Tarkar</b></a><a href="https://abhinav-tarkar.github.io/#work">Projects</a><a href="https://github.com/abhinav-tarkar/india-payments-data">Code</a><button type="button" class="theme">Dark</button></nav>
+<main>
+<header><h1>Every number, with its source</h1><p>Credit card and UPI figures for India, read live from an open repository. Most were first published by RBI or NPCI and are taken here from press reports, so each row names the report it came from. For anything important, check the official release.</p></header>
+<div class="tabs" id="tabs" role="group" aria-label="Datasets"></div>
+<div class="bar"><label>Find<input id="q" type="search" placeholder="A month, bank or source" autocomplete="off"></label><button type="button" class="do" id="check" disabled>Check these rows</button><output id="msg" aria-live="polite">Loading</output></div>
+<div class="tw" id="out" tabindex="0" role="region" aria-label="Rows"></div>
+<section class="use"><div><h2>Take the file</h2><p><a id="file" href="https://github.com/abhinav-tarkar/india-payments-data/tree/main/data">Open this dataset on GitHub</a>, or load it in Python:</p><code id="py"></code><button type="button" id="copy">Copy this line</button></div>
+<div><h2>What the check does</h2><p>It runs the repository's own rules in your browser: every number is a number and inside a sensible range, no row appears twice, months are in order, and every source is a secure link. It cannot tell whether the press report itself was right.</p></div>
+<div><h2>Where it is used</h2><p><a href="https://abhinav-tarkar.github.io/card-pulse/">Card Pulse</a>, <a href="https://abhinav-tarkar.github.io/complaint-radar/">Complaint Radar</a>, <a href="https://abhinav-tarkar.github.io/projects/upi-credit/">UPI × Credit</a> and the <a href="https://abhinav-tarkar.github.io/sql/">SQL lab</a> take their numbers from here. A weekly check fails if a copy differs.</p></div></section>
+</main>
+<footer><p>Compiled by Abhinav Kumar Tarkar. Free to reuse with credit: “India Payments Data, Abhinav Kumar Tarkar, compiled from RBI and NPCI releases.”</p></footer>
+</div>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),RAW="https://raw.githubusercontent.com/abhinav-tarkar/india-payments-data/main/",still=matchMedia("(prefers-reduced-motion:reduce)");
+const T=$(".theme"),D=document.documentElement,dark=()=>D.dataset.theme?D.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,name=()=>{T.textContent=dark()?"Light":"Dark";T.setAttribute("aria-label",`Switch to ${dark()?"light":"dark"} mode`)};
+T.onclick=()=>{D.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",D.dataset.theme)}catch{}name()};name();
+const LABEL={month:"Month",issuer:"Issuer",category:"Category",cards_outstanding_mn:"Cards, millions",spend_inr_lakh_cr:"Spend, ₹ lakh crore",upi_volume_bn:"Payments, billions",upi_value_inr_lakh_cr:"Value, ₹ lakh crore",spend_inr_cr:"Spend, ₹ crore",spend_yoy_pct:"Growth in a year, %",share_pct_fy25:"Share of complaints, %"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),msg=$("#msg"),q=$("#q"),say=(t,c="")=>{msg.textContent=t;msg.className=c};
+function csv(text){const rows=[];let row=[],cell="",on=false;for(let i=0;i<text.length;i++){const c=text[i];if(on){if(c!=='"')cell+=c;else if(text[i+1]==='"'){cell+='"';i++}else on=false}else if(c==='"')on=true;else if(c===","){row.push(cell);cell=""}else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}else if(c!=="\r")cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}const[h,...b]=rows;return b.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
+let rules,sets={},at,shown=[],run=0;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return""}};
+const mark=s=>{const w=q.value.trim();if(!w)return esc(s);const i=String(s).toLowerCase().indexOf(w.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+w.length))+"</mark>"+esc(s.slice(i+w.length))};
+const month=m=>/^\d{4}-\d\d$/.test(m)?new Date(m+"-15").toLocaleDateString("en-IN",{month:"short",year:"numeric"}):m;
+function draw(){
+  run++;const R=rules[at],w=q.value.trim().toLowerCase(),cols=[...R.key,...Object.keys(R.num)];
+  shown=sets[at].filter(r=>!w||[...cols.map(c=>r[c]),month(r.month||""),r.source,host(r.source_url)].some(v=>String(v).toLowerCase().includes(w)));
+  $("#out").innerHTML=shown.length?`<table><thead><tr>${cols.map(c=>`<th class="${R.key.includes(c)?"t":""}">${LABEL[c]||esc(c)}</th>`).join("")}<th class="t">Source</th></tr></thead><tbody>${shown.map(r=>{const by=r.source.replace(/^.*? via /,"");return`<tr>${cols.map((c,i)=>`<td class="${R.key.includes(c)?"t":""}">${i?"":'<span class="v" aria-hidden="true"></span>'}${mark(c==="month"?month(r[c]):r[c])}</td>`).join("")}<td class="t"><a class="src" href="${/^https:\/\//.test(r.source_url)?esc(r.source_url):"#"}" target="_blank" rel="noopener" aria-label="${esc(r.source)}, opens ${esc(host(r.source_url))}"><span class="by">${mark(by)}</span><span class="to">${esc(host(r.source_url))}</span></a></td></tr>`}).join("")}</tbody></table>`:`<p class="empty">No row matches “${esc(q.value)}”. Try a month such as Oct, or a source such as Angel One.</p>`;
+  $("#check").disabled=!shown.length;say(`${shown.length} of ${sets[at].length} rows`);
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===at));
+  $("#file").href=`https://github.com/abhinav-tarkar/india-payments-data/blob/main/data/${at}`;$("#py").textContent=`pd.read_csv("${RAW}data/${at}")`;
+}
+const save=()=>{const p=new URLSearchParams({set:at.replace(".csv","")});if(q.value.trim())p.set("find",q.value.trim());history.replaceState(null,"","#"+p)};
+function problem(r,i,all){
+  const R=rules[at];for(const[c,[lo,hi]]of Object.entries(R.num)){if(!/^-?\d+(\.\d+)?$/.test(r[c]))return`${LABEL[c]} is not a number`;if(+r[c]<lo||+r[c]>hi)return`${LABEL[c]} is outside ${lo} to ${hi}`}
+  if(!/^https:\/\/[^\s/]+\.\S+/.test(r.source_url))return"The source is not a secure link";
+  if("month"in r&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(r.month))return"The month is not valid";
+  const id=x=>R.key.map(k=>x[k]).join("|");if(all.findIndex(x=>id(x)===id(r))!==i)return"This row appears twice";
+  if(i&&"month"in r&&all[i-1].month>r.month)return"The months are out of order";return"";
+}
+$("#check").onclick=async()=>{
+  const me=++run,trs=[...document.querySelectorAll("#out tbody tr")];let bad=0;trs.forEach(t=>{t.className="";t.querySelector(".v").textContent="";t.querySelector(".why")?.remove()});say("Checking");
+  for(const[i,r]of shown.entries()){
+    if(!still.matches)await new Promise(ok=>setTimeout(ok,55));if(me!==run)return;
+    const p=problem(r,sets[at].indexOf(r),sets[at]),tr=trs[i];tr.className=p?"bad":"ok";tr.querySelector(".v").textContent=p?"!":"✓";if(p){bad++;tr.lastElementChild.insertAdjacentHTML("beforeend",` <span class="why">${esc(p)}</span>`)}
+  }
+  say(bad?`${bad} of ${shown.length} rows have a problem`:`All ${shown.length} rows pass`,bad?"bad":"good");
+};
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){at=b.dataset.s;draw();save()}};q.oninput=()=>{draw();save()};
+$("#copy").onclick=async e=>{try{await navigator.clipboard.writeText($("#py").textContent);e.target.textContent="Copied"}catch{e.target.textContent="Select the line to copy it"}setTimeout(()=>e.target.textContent="Copy this line",1800)};
+const read=()=>{const p=new URLSearchParams(location.hash.slice(1)),s=p.get("set")+".csv";at=rules[s]?s:Object.keys(rules)[0];q.value=p.get("find")||""};
+try{
+  const get=async u=>{const r=await fetch(RAW+u);if(!r.ok)throw 0;return r.text()};
+  rules=JSON.parse(await get("rules.json"));for(const[f,t]of await Promise.all(Object.keys(rules).map(async f=>[f,await get("data/"+f)])))sets[f]=csv(t);
+  $("#tabs").innerHTML=Object.entries(rules).map(([f,r])=>{const m=sets[f].map(x=>x.month).filter(Boolean).sort();return`<button type="button" data-s="${f}"><b>${esc(r.title)}</b><small>${r.publisher}, ${sets[f].length} rows${m.length?", to "+month(m.at(-1)):""}</small></button>`}).join("");
+  read();draw();addEventListener("hashchange",()=>{read();draw()});
+}catch{say("");$("#out").innerHTML='<p class="empty">The rows could not be loaded from GitHub. Check your connection and reload, or <a href="https://github.com/abhinav-tarkar/india-payments-data/tree/main/data">open the files there</a>.</p>'}
+})();
+</script>
+</body>
+</html>
