@@ -24,7 +24,7 @@ def main(argv):
     rows.append(dict(zip(cols, [month, a, b, source, url])))
     rows.sort(key=lambda r: r["month"])
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n"); w.writeheader(); w.writerows(rows)
     print(f"Added {month} to {path.name}")
     return subprocess.call([sys.executable, str(pathlib.Path(__file__).with_name("validate.py"))])
 
