@@ -43,6 +43,10 @@ tr{--w:transparent}td{background-image:linear-gradient(var(--w),var(--w))}tbody 
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 48px;padding:46px 0 26px}.use div{display:grid;gap:8px;align-content:start}.use p{max-width:56ch}.use code{font:500 15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;border-left:3px solid var(--feint);padding-left:12px}.use button{justify-self:start;color:var(--blue);text-decoration:underline;text-underline-offset:4px;min-height:40px;padding:0}
 footer{padding:16px 0 48px;color:var(--soft);font-size:15.5px;border-top:1px solid var(--feint)}footer p{max-width:80ch}
 @media(max-width:640px){.book{--m:12px;padding-left:28px}nav{gap:0 13px;font-size:15px}.tabs{grid-template-columns:1fr 1fr}.tabs button{padding-right:10px}th,td{padding-right:14px;height:46px}}
+/* the entrance is painted in this project's own colour, edge to edge, in both modes */
+.book>nav,main>header{--ink:#f3eee2;--soft:#cfc5b1;--blue:#d9cba8;background:#41392c;color:var(--ink);box-shadow:0 0 0 100vmax #41392c;clip-path:inset(0 -100vmax)}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+main>header{padding:34px 0 48px;margin-bottom:30px}.book::before{z-index:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav,.bar,.use button{display:none}.book::before{display:none}.src{border:0}.src .to{display:none}tr{break-inside:avoid}}
 </style>
